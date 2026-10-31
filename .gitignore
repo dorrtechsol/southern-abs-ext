@@ -1,0 +1,10 @@
+site/
+node_modules/
+.DS_Store
+reference-export/
+.env
+.env.*
+!.env.example
+**/credentials.json
+*.pem
+*.key
