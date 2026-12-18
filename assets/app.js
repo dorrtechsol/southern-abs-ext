@@ -2,6 +2,42 @@ const config = window.SAI_CONFIG || { preview: true, web3formsAccessKey: '' };
 const preview = config.preview !== false || !config.web3formsAccessKey;
 document.querySelector('[data-preview-banner]').hidden = !preview;
 
+if ('IntersectionObserver' in window) {
+  const hero = document.querySelector('.hero');
+  const photoToggle = hero?.querySelector('.photo-toggle');
+  let photoInView = false;
+  let photoPaused = false;
+
+  function syncPhotoMotion() {
+    hero.dataset.photoMotion = photoInView && !photoPaused ? 'playing' : 'paused';
+  }
+
+  const viewportObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (entry.target === hero) {
+        photoInView = entry.isIntersecting;
+        syncPhotoMotion();
+      } else if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
+        entry.target.classList.add('enter-view');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.section-heading, .featured-services .service-card, .local-grid > *, .cta-inner').forEach(element => {
+    viewportObserver.observe(element);
+  });
+  if (photoToggle) {
+    viewportObserver.observe(hero);
+    photoToggle.hidden = false;
+    photoToggle.addEventListener('click', () => {
+      photoPaused = !photoPaused;
+      photoToggle.textContent = photoPaused ? 'Play photo motion' : 'Pause photo motion';
+      syncPhotoMotion();
+    });
+  }
+}
+
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 menu.addEventListener('click', () => {
@@ -185,7 +221,7 @@ document.querySelectorAll('[data-form]').forEach(form => {
     review.hidden = false;
     actions.hidden = true;
     review.focus();
-    review.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    review.scrollIntoView({ block: 'start' });
     prepareCaptcha();
   });
   form.querySelector('[data-edit]').addEventListener('click', () => {
