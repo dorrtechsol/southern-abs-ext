@@ -140,7 +140,7 @@
   .photo-marker { right: 12px; top: 12px; padding: 9px 12px 7px; }
   .photo-marker strong { font-size: 23px; }
   .photo-caption { bottom: 19px; right: 10px; padding: 0; background: none; font-size: 10px; }
-  .photo-toggle { top: 19px; left: 19px; bottom: auto; font-size: 11px; }
+  .photo-toggle { display: none; }
   .page-intro h1 { font-size: clamp(35px, 8vw, 52px); overflow-wrap: anywhere; }
   .section-tail { align-items: flex-end; }
 }
@@ -152,36 +152,35 @@
   .hero .small-rule { display: none; }
   .hero-actions { align-items: flex-start; flex-direction: column; }
 }
-@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-  .hero[data-photo-motion] .photo-window img {
-    animation: none;
-    will-change: auto;
-  }
-  .photo-toggle { display: none; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .enter-view:not(:focus-within) {
     animation: enter-view .7s ease-out backwards;
-    will-change: opacity;
   }
-  @media (min-width: 641px) {
+  @media (max-width: 700px) {
+    .enter-view:not(:focus-within) { animation: soft-fade .38s ease-out; }
+  }
+  @media (width > 700px) {
     .featured-services .enter-view:nth-child(2),
     .local-grid > .enter-view:nth-child(2) { animation-delay: 90ms; }
     .featured-services .enter-view:nth-child(3) { animation-delay: 180ms; }
+    .hero[data-photo-motion] .photo-window img {
+      animation: courthouse-drift 24s cubic-bezier(.45,0,.55,1) infinite alternate;
+      animation-play-state: paused;
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+    .hero[data-photo-motion="playing"] .photo-window img { animation-play-state: running; }
   }
-  .hero[data-photo-motion] .photo-window img {
-    animation: courthouse-drift 24s cubic-bezier(.45,0,.55,1) infinite alternate;
-    animation-play-state: paused;
-    backface-visibility: hidden;
-    will-change: transform;
-  }
-  .hero[data-photo-motion="playing"] .photo-window img { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: reduce) {
   .photo-toggle { display: none; }
 }
 @keyframes enter-view {
   from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes soft-fade {
+  from { opacity: .55; }
   to { opacity: 1; }
 }
 @keyframes courthouse-drift {

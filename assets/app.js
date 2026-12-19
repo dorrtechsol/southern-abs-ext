@@ -3,6 +3,25 @@ const preview = config.preview !== false || !config.web3formsAccessKey;
 document.querySelector('[data-preview-banner]').hidden = !preview;
 
 if ('IntersectionObserver' in window) {
+  const mobileReveal = window.matchMedia('(max-width: 700px)').matches;
+  const revealLead = 80;
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || (!mobileReveal && entry.intersectionRatio < 0.12)) continue;
+      observer.unobserve(entry.target);
+
+      // On phones, skip the fade if the content has already reached the screen.
+      if (mobileReveal && (!entry.rootBounds ||
+        entry.boundingClientRect.top < entry.rootBounds.bottom - revealLead)) continue;
+
+      entry.target.classList.add('enter-view');
+    }
+  }, mobileReveal ? { rootMargin: `0px 0px ${revealLead}px 0px` } : { threshold: 0.12 });
+
+  document.querySelectorAll('.section-heading, .featured-services .service-card, .local-grid > *, .cta-inner').forEach(element => {
+    revealObserver.observe(element);
+  });
+
   const hero = document.querySelector('.hero');
   const photoToggle = hero?.querySelector('.photo-toggle');
   let photoInView = false;
@@ -12,23 +31,12 @@ if ('IntersectionObserver' in window) {
     hero.dataset.photoMotion = photoInView && !photoPaused ? 'playing' : 'paused';
   }
 
-  const viewportObserver = new IntersectionObserver((entries, observer) => {
-    for (const entry of entries) {
-      if (entry.target === hero) {
-        photoInView = entry.isIntersecting;
-        syncPhotoMotion();
-      } else if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
-        entry.target.classList.add('enter-view');
-        observer.unobserve(entry.target);
-      }
-    }
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll('.section-heading, .featured-services .service-card, .local-grid > *, .cta-inner').forEach(element => {
-    viewportObserver.observe(element);
-  });
   if (photoToggle) {
-    viewportObserver.observe(hero);
+    const photoObserver = new IntersectionObserver(entries => {
+      photoInView = entries[entries.length - 1].isIntersecting;
+      syncPhotoMotion();
+    });
+    photoObserver.observe(hero);
     photoToggle.hidden = false;
     photoToggle.addEventListener('click', () => {
       photoPaused = !photoPaused;
