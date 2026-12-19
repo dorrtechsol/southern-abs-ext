@@ -4,19 +4,30 @@ document.querySelector('[data-preview-banner]').hidden = !preview;
 
 if ('IntersectionObserver' in window) {
   const mobileReveal = window.matchMedia('(max-width: 700px)').matches;
-  const revealLead = 80;
   const revealObserver = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting || (!mobileReveal && entry.intersectionRatio < 0.12)) continue;
-      observer.unobserve(entry.target);
+      const target = entry.target;
+      if (mobileReveal) {
+        if (!entry.isIntersecting) {
+          // Only prepare content below the fold; leave anything already visible alone.
+          if (entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.bottom) {
+            target.classList.add('reveal-pending');
+          }
+          continue;
+        }
 
-      // On phones, skip the fade if the content has already reached the screen.
-      if (mobileReveal && (!entry.rootBounds ||
-        entry.boundingClientRect.top < entry.rootBounds.bottom - revealLead)) continue;
+        observer.unobserve(target);
+        if (target.classList.contains('reveal-pending')) {
+          target.classList.replace('reveal-pending', 'enter-view');
+        }
+        continue;
+      }
 
-      entry.target.classList.add('enter-view');
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.12) continue;
+      observer.unobserve(target);
+      target.classList.add('enter-view');
     }
-  }, mobileReveal ? { rootMargin: `0px 0px ${revealLead}px 0px` } : { threshold: 0.12 });
+  }, { threshold: mobileReveal ? 0 : 0.12 });
 
   document.querySelectorAll('.section-heading, .featured-services .service-card, .local-grid > *, .cta-inner').forEach(element => {
     revealObserver.observe(element);

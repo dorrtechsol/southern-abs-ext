@@ -153,13 +153,13 @@
   .hero-actions { align-items: flex-start; flex-direction: column; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .enter-view:not(:focus-within) {
-    animation: enter-view .7s ease-out backwards;
-  }
   @media (max-width: 700px) {
-    .enter-view:not(:focus-within) { animation: soft-fade .38s ease-out; }
+    .hero-copy { animation: hero-fade .72s ease-out; }
+    .reveal-pending:not(:focus-within) { opacity: .25; }
+    .enter-view:not(:focus-within) { transition: opacity .72s ease-out; }
   }
   @media (width > 700px) {
+    .enter-view:not(:focus-within) { animation: enter-view .7s ease-out backwards; }
     .featured-services .enter-view:nth-child(2),
     .local-grid > .enter-view:nth-child(2) { animation-delay: 90ms; }
     .featured-services .enter-view:nth-child(3) { animation-delay: 180ms; }
@@ -179,8 +179,8 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes soft-fade {
-  from { opacity: .55; }
+@keyframes hero-fade {
+  from { opacity: .5; }
   to { opacity: 1; }
 }
 @keyframes courthouse-drift {
