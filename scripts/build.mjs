@@ -47,23 +47,36 @@ function serviceCard([slug, title, description, category]) {
 page('', 'Property research in Jefferson Parish', 'Southern Abstracts provides property research, abstracts, and certificate services in Jefferson Parish, Louisiana.', `
 <div class="hero-band">
   <section class="hero wrap" aria-labelledby="home-title">
-    <div class="photo-window">
-      <img src="{{base}}assets/courthouse.jpg" alt="" width="944" height="415" fetchpriority="high">
-    </div>
     <div class="hero-copy">
       <p class="eyebrow"><span class="small-rule"></span> Property research in Jefferson Parish</p>
       <h1 id="home-title">Every property<br>has a story.<br><em>Know yours.</em></h1>
       <p>Trusted property research and abstracting for the professionals who keep Jefferson Parish moving.</p>
       <div class="hero-actions">${button('{{base}}order-form/', 'Place an Order')}${button('{{base}}services/', 'Explore Our Services', true)}</div>
     </div>
-    <p class="photo-caption">Historic courthouse · Gretna, Louisiana</p>
-    <div class="photo-marker"><span>EST.</span><strong>1983</strong></div>
-    <button class="photo-toggle" type="button" hidden>Pause photo motion</button>
+    <figure class="city-hall">
+      <div class="photo-window">
+        <img src="{{base}}assets/gretna-city-hall.jpg" alt="The columned facade of Gretna City Hall" width="1600" height="1200" fetchpriority="high">
+      </div>
+      <figcaption>
+        <div>Gretna City Hall <span>Old Jefferson Parish Courthouse</span></div>
+        <button class="photo-toggle" type="button" hidden>Play photo motion</button>
+      </figcaption>
+    </figure>
   </section>
 </div>
 <section class="trust-strip"><div class="wrap"><span>A research partner for</span><p>Title Insurance Companies</p><span class="dot">·</span><p>Banks & Lenders</p><span class="dot">·</span><p>Law Firms</p><span class="dot">·</span><p>Real Estate Professionals</p></div></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">CLARITY, FROM THE GROUND UP</p><h2>Thorough research.<br>Practical answers.</h2></div><p>From residential abstracts to certificate research, our services help you understand the history behind a property—and the details ahead.</p></div><div class="featured-services">${[services[0],services[1],services[10]].map(serviceCard).join('')}</div><div class="section-tail"><a class="text-link" href="{{base}}services/">View all services ${arrow}</a></div></section>
-<section class="local-section"><div class="wrap local-grid"><div class="local-image"><img src="{{base}}assets/office.jpg" alt="Southern Abstracts office at Temple Square on Huey P Long Avenue" width="944" height="415" loading="lazy"><span>217 HUEY P LONG AVENUE · GRETNA</span></div><div><p class="eyebrow">AN ESTABLISHED LOCAL PARTNER</p><h2>We know the records.<br>We know the parish.</h2><p>Southern Abstracts has served Jefferson Parish since 1983. Our work is built on a simple commitment: careful research, responsive service, and attention to your needs.</p><p>We bring local knowledge to the property questions that matter to your business.</p><a class="text-link" href="{{base}}about-us/">Get to know Southern Abstracts ${arrow}</a></div></div></section>${cta()}`);
+<section class="local-section"><div class="wrap local-grid"><div class="local-image">
+  <figure><img src="{{base}}assets/office.jpg" alt="Southern Abstracts office at Temple Square" width="944" height="415" loading="lazy"><figcaption>217 Huey P Long Avenue</figcaption></figure>
+  <figure><img src="{{base}}assets/courthouse-1982.jpg" alt="Black-and-white view of the old Jefferson Parish Courthouse" width="1012" height="713" loading="lazy"><figcaption>Old courthouse, 1982</figcaption></figure>
+  <figure><img src="{{base}}assets/jefferson-arch.jpg" alt="Jefferson Memorial Arch on the green in Gretna" width="900" height="675" loading="lazy"><figcaption>Jefferson Memorial Arch</figcaption></figure>
+</div><div><p class="eyebrow">AN ESTABLISHED LOCAL PARTNER</p><h2>We know the records.<br>We know the parish.</h2><p>Southern Abstracts has served Jefferson Parish since 1983. Our work is built on a simple commitment: careful research, responsive service, and attention to your needs.</p><p>We bring local knowledge to the property questions that matter to your business.</p><a class="text-link" href="{{base}}about-us/">Get to know Southern Abstracts ${arrow}</a>
+<details class="credits"><summary>Photo credits</summary>
+<ul>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Gretna_City_Hall,_Gretna_Louisiana_2008.jpg">Gretna City Hall</a> by nola.agent &middot; <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (resized)</li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Old_Jefferson_Parish_Courthouse_01.jpg">Old Jefferson Parish Courthouse</a> by Mary G. Curry &middot; Public domain</li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:GretnaJuly08ArchHallView.jpg">Jefferson Memorial Arch</a> by Infrogmation of New Orleans &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (resized)</li>
+</ul></details></div></div></section>${cta()}`);
 
 page('about-us/', 'About Us', 'Learn about Southern Abstracts, serving Jefferson Parish since 1983.', `${intro('ESTABLISHED HERE. INVESTED HERE.', 'Local knowledge.<br><em>A lasting commitment.</em>', 'Since 1983, Southern Abstracts has helped professionals make sense of Jefferson Parish property records.')}<section class="section wrap two-column"><div class="prose"><h2>Built on service.<br>Grounded in detail.</h2><p>Customer service and quality are the foundations of our business. Our team is committed to responding to client requests and delivering careful, useful property research.</p><p>We work with title insurance companies, banks, law firms, and real estate professionals. Whether you need an abstract, a focused records search, or certificate research, we bring an understanding of the parish and its records to your request.</p><p>Our office is located in Gretna, at 217 Huey P Long Avenue. We welcome the opportunity to learn about your research needs.</p>${button('{{base}}contact/', 'Talk With Our Team')}</div><figure class="about-image"><img src="{{base}}assets/office.jpg" alt="Temple Square, home of Southern Abstracts in Gretna" width="944" height="415"><figcaption>Our home in historic Gretna, Louisiana.</figcaption></figure></section>${cta()}`);
 

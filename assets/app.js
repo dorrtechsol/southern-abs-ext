@@ -32,29 +32,20 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.section-heading, .featured-services .service-card, .local-grid > *, .cta-inner').forEach(element => {
     revealObserver.observe(element);
   });
+}
 
-  const hero = document.querySelector('.hero');
-  const photoToggle = hero?.querySelector('.photo-toggle');
-  let photoInView = false;
-  let photoPaused = false;
-
-  function syncPhotoMotion() {
-    hero.dataset.photoMotion = photoInView && !photoPaused ? 'playing' : 'paused';
+const cityHall = document.querySelector('.city-hall');
+if (cityHall) {
+  const toggle = cityHall.querySelector('.photo-toggle');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function setPhotoMotion(playing) {
+    cityHall.dataset.motion = playing ? 'playing' : 'paused';
+    toggle.textContent = playing ? 'Pause photo motion' : 'Play photo motion';
   }
-
-  if (photoToggle) {
-    const photoObserver = new IntersectionObserver(entries => {
-      photoInView = entries[entries.length - 1].isIntersecting;
-      syncPhotoMotion();
-    });
-    photoObserver.observe(hero);
-    photoToggle.hidden = false;
-    photoToggle.addEventListener('click', () => {
-      photoPaused = !photoPaused;
-      photoToggle.textContent = photoPaused ? 'Play photo motion' : 'Pause photo motion';
-      syncPhotoMotion();
-    });
-  }
+  setPhotoMotion(!reducedMotion.matches);
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => setPhotoMotion(cityHall.dataset.motion !== 'playing'));
+  reducedMotion.addEventListener('change', () => setPhotoMotion(!reducedMotion.matches));
 }
 
 const menu = document.querySelector('.menu-toggle');
